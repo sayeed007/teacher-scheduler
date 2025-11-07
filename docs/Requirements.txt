@@ -1,0 +1,60 @@
+**Objective:**
+
+You are tasked with architecting and implementing the front-end for a complex, data-intensive scheduler application. Your goal is to create a dynamic, interactive, and performant grid-based UI based on partially defined client requirements and reference images.
+
+**Context:**
+
+Our client has provided reference designs(./Screenshot_1.png) for a teacher allocation scheduler that operates on an 8-day cycle. The application helps institutions manage teacher assignments to courses. The requirements are complex and somewhat ambiguous, requiring you to make informed technical and product decisions.
+
+**Core Data & UI Requirements:**
+
+1. **Grid Structure:**
+    - Each **row** represents a teacher.
+    - Key **columns** include:
+        - Teacher Name
+        - Division (MS/HS - Middle School or High School)
+        - Other Role
+        - Max Load (max class loads per 8-day cycle)
+        - Available Periods (calculated as `Max Load - Total Assigned Loads`)
+        - Number of CPTs (for "Preps" - shared courses not counted toward load)
+        - Students (total number of students taught)
+        - Course columns that will be dynamic
+2. **Calculations:**
+    - The `Available Periods` value must be dynamically calculated. For example:
+        - Teacher LX has a `Max Load` of 18.
+        - Assigned Loads: CCW6=6, CCW(E)6=2, CCW7=9. **Total = 17**.
+        - **Available Periods = 1** (18 - 17).
+3. **Visual Design & Grouping:**
+    - **Color Coding by Course Group:** Courses like CCW6, CCW7, CCW8, CCW9, CCW10, 1, and 2 must be visually grouped with distinct colors.
+    - **Color Coding by Division:** MS and HS divisions must have their own group colors for clear visual separation.
+4. **Interactivity & Features:**
+    - **Horizontal Collapse/Expand:** Users should be able to collapse and expand entire course groups (e.g., hide all CCW6 columns). This state must be preserved during the user's session.
+    - **Vertical Collapse/Expand:** Users should be able to collapse and expand divisions (e.g., hide all MS teachers) vertically.
+    - **Drag & Drop:** Users must be able to drag and drop course assignments within the same course group for a teacher.
+    - The grid must support single-column sorting on the following fields: **Other Role, Max Load, Preps, Available Periods, and Students**.
+    - The implementation should be straightforward: clicking a column header will sort the teacher rows based on that column. If another column header is clicked, the grid will immediately re-sort based on this new column, replacing the previous sort order. Multi-column sorting is not required.
+
+**Technical Constraints & Challenges:**
+
+- **Performance:** The solution must efficiently handle a dataset of up to **1000 rows** without significant lag in rendering, scrolling, or interactivity.
+- **Technology Stack:**
+    - Do not use a full-component UI library (e.g., Material-UI, Ant Design).
+    - **Tailwind CSS** is approved for styling.
+    - **TanStack Table** is approved for managing the complex grid state, sorting, and column visibility.
+    - **TanStack Virtual** (or the virtualization features within TanStack Table) is approved and **highly recommended** to solve the performance challenge with large datasets.
+- **Collaboration:** You will need to design the data structure and work collaboratively with a junior back-end developer to ensure the API response is structured optimally for the front-end's rendering and calculation needs.
+- You can use JSON Server package if you want, recommended
+
+**Your Deliverables :**
+
+Please prepare to discuss and whiteboard the following:
+
+1. **Data Schema Design:** Propose a structured JSON data model for a teacher that can efficiently represent all the required information, including their assignments, loads, and division.
+2. **Component Architecture:** Break down the UI into a logical component hierarchy. Explain the responsibilities and data flow for each major component.
+3. **State Management Plan:** Detail what state will be managed (e.g., collapse/expand state, drag-and-drop state, calculated values) and where (local component state, TanStack Table state, etc.).
+4. **Performance Strategy:** Explain your specific approach using TanStack Virtual to ensure smooth performance with 1000+ rows.
+5. **Implementation Outline for Complex Features:** Briefly describe how you would approach implementing the drag-and-drop functionality and the persistence of the collapse/expand states.
+
+This task is designed to assess your ability to handle ambiguity, design scalable front-end architectures, and make critical decisions for building a high-performance, interactive user interface. We are eager to see your problem-solving process.
+
+**Don't worry about submitting a perfect solution. There is no single right or wrong way to approach this. We can’t stop you from using AI. But we want you to solve this on your own and to see your approach to solving a specific problem.**
